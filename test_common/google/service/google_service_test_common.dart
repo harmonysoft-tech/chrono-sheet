@@ -7,6 +7,7 @@ import 'package:chrono_sheet/google/drive/service/google_drive_service.dart';
 import 'package:chrono_sheet/google/sheet/model/google_sheet_model.dart';
 import 'package:chrono_sheet/google/sheet/service/google_sheet_service.dart';
 import 'package:chrono_sheet/log/util/log_util.dart';
+import 'package:chrono_sheet/util/number_util.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:googleapis/sheets/v4.dart';
 import 'package:googleapis_auth/auth_io.dart';
@@ -30,7 +31,7 @@ class GoogleTestUtil {
         id: "dummy-id",
         email: "dummy-email",
         accessToken: "dummy-token",
-        accessTokenExpirationInSeconds: -1,
+        accessTokenExpirationInSeconds: NumberUtil.maxIntValue,
       )
     );
   }

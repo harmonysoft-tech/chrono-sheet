@@ -21,6 +21,8 @@ GoogleDriveService googleDriveService(Ref ref) {
 
 abstract interface class GoogleDriveService {
 
+  bool get initialized;
+
   Future<List<GoogleFile>> list();
 
   Future<String?> getDirectoryId(String path);

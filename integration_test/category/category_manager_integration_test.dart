@@ -1,8 +1,9 @@
 import 'dart:convert';
 
 import 'package:chrono_sheet/category/model/icon_info.dart';
-import 'package:chrono_sheet/category/service/category_synchronizer.dart';
+import 'package:chrono_sheet/category/service/impl/category_synchronizer_impl.dart';
 import 'package:chrono_sheet/google/drive/service/google_drive_service.dart';
+import 'package:chrono_sheet/google/sheet/model/google_sheet_model.dart';
 import 'package:chrono_sheet/main.dart' as app;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
@@ -38,7 +39,7 @@ void main() {
 
   Future<_IntegrationTestContext> prepare(WidgetTester tester) async {
     final context = _IntegrationTestContext(tester);
-    await createRemoteDataFileIfNecessary(context.gService);
+    await createRemoteDataFileIfNecessary(context.driveService);
 
     app.main();
     await tester.pumpAndSettle();
@@ -91,7 +92,7 @@ void main() {
         String categoryIconMetaFileRemoteId = await GoogleTestUtil.getGoogleFileId(
           "${CategoryGooglePaths.metaInfoDirPath}/$category.csv",
         );
-        List<int> rawCategoryIconMetaFileContent = await context.gService.getFileContent(categoryIconMetaFileRemoteId);
+        List<int> rawCategoryIconMetaFileContent = await context.driveService.getFileContent(categoryIconMetaFileRemoteId);
         String categoryIconMetaFileContent = utf8.decode(rawCategoryIconMetaFileContent).trim();
         Either<String, IconInfo> iconInfoParseResult = IconInfo.parse(categoryIconMetaFileContent);
         IconInfo iconInfo = iconInfoParseResult.getOrElse((l) => fail(l));
@@ -102,7 +103,7 @@ void main() {
         }
 
         String iconFileRemotePath = "${CategoryGooglePaths.picturesDirPath}/${iconInfo.fileName}";
-        String? iconFileRemoteId = await context.gService.getFileId(iconFileRemotePath);
+        String? iconFileRemoteId = await context.driveService.getFileId(iconFileRemotePath);
         if (iconFileRemoteId == null) {
           return Either.left("remote file is not found at path $iconFileRemotePath");
         } else {
@@ -141,9 +142,10 @@ void main() {
 
 class _IntegrationTestContext {
   final _Screens screen;
-  final GoogleDriveService gService;
 
-  _IntegrationTestContext(WidgetTester tester) : screen = _Screens(tester), gService = GoogleDriveService();
+  GoogleDriveService get driveService => TestContext.current.container.read(googleDriveServiceProvider);
+
+  _IntegrationTestContext(WidgetTester tester) : screen = _Screens(tester);
 }
 
 class _Screens {

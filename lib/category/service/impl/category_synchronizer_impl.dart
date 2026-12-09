@@ -84,6 +84,11 @@ class CategorySynchronizerImpl implements CategorySynchronizer {
       return;
     }
 
+    if (!driveService.initialized) {
+      _logger.info("skipped picture manager tick because the google service is not initialized");
+      return;
+    }
+
     _logger.info("checking if we need to sync local and remote categories info");
     _startTime = now;
     try {

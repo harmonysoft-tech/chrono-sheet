@@ -16,6 +16,9 @@ class GoogleDriveServiceImpl implements GoogleDriveService {
   GoogleDriveServiceImpl(this._api);
 
   @override
+  bool get initialized => _api != null;
+
+  @override
   Future<List<GoogleFile>> list() async {
     final searchResult = await _api!.files.list();
     return searchResult.files?.map((f) => GoogleFile(f.id!, f.name!)).toList() ?? [];

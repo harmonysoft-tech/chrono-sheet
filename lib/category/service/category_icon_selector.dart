@@ -45,9 +45,9 @@ Future<bool> _ensureFileSelectionPermissions(BuildContext context, String catego
       // for android < 13
       _logger.info("detected that permission ${Permission.storage} is granted");
       return true;
-    } else if (await Permission.mediaLibrary.request().isGranted) {
+    } else if (await Permission.photos.request().isGranted) {
       // for android >= 13
-      _logger.info("detected that permission ${Permission.mediaLibrary} is granted");
+      _logger.info("detected that permission ${Permission.photos} is granted");
       return true;
     } else {
       _logger.info("do not have necessary permissions for icon selection");
